@@ -1,0 +1,15 @@
+#!/bin/bash
+set -e
+
+IMAGE_URL="$1"
+
+if [ ! -f "./yolov3.weights" ]; then
+  wget -q --show-progress -O yolov3.weights "$WEIGHTS_URL"
+fi
+
+CFG="cfg/yolov3.cfg"
+DATA="cfg/coco.data"
+WEIGHTS="./yolov3.weights"
+
+wget -q --show-progress -O input.jpg "$IMAGE_URL"
+./darknet detector test $DATA $CFG $WEIGHTS input.jpg -dont_show -ext_output
